@@ -22,7 +22,7 @@ myReverse [] = []
 myReverse (x:xs) = myReverse xs ++ [x]
 
 myReverse' :: [a] -> [a]
-myReverse' = foldl (\xs x -> x:xs) []
+myReverse' = foldl (flip (:)) []
 
 isPalindrome :: Eq a => [a] -> Bool
 isPalindrome [] = True
@@ -34,7 +34,7 @@ compress [] = []
 compress [x] = [x]
 compress (x:y:xs)
  | x == y = compress (x:xs)
- | otherwise = x:(compress (y:xs))
+ | otherwise = x : compress (y:xs)
 
 compress' :: Eq a => [a] -> [a]
 compress' = foldr (\x xs -> if null xs || x /= head xs then x:xs else xs) []
@@ -42,14 +42,14 @@ compress' = foldr (\x xs -> if null xs || x /= head xs then x:xs else xs) []
 pack :: Eq a => [a] -> [[a]]
 pack = foldr
      (\x xs -> if null xs
-                  || (head (head xs)) /= x
+                  || head (head xs) /= x
                     then [x]:xs
-                    else (x:(head xs)):(tail xs))
+                    else (x : head xs) : tail xs)
      []
 
 pack' :: Eq a => [a] -> [[a]]
 pack' [] = []
-pack' (x:xs) = (x:top):(pack' rest)
+pack' (x:xs) = (x:top) : pack' rest
                where (top, rest) = span (==x) xs
 
 encode :: Eq a => [a] -> [(Int, a)]
@@ -71,7 +71,7 @@ dropEvery :: Int -> [a] -> [a]
 dropEvery _ [] = []
 dropEvery n xs =
   let (keep, rest) = splitAt (n - 1) xs
-  in keep ++ (dropEvery n (drop 1 rest))
+  in keep ++ dropEvery n (drop 1 rest)
 
 split :: Int -> [a] -> ([a], [a])
 split _ [] = ([], [])
