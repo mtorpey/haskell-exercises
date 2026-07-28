@@ -80,3 +80,28 @@ split n (x:xs) = (x:start, rest) where (start, rest) = split (n-1) xs
 
 slice :: Int -> Int -> [a] -> [a]
 slice start end | start >= 0 = take (end - start + 1) . drop (start - 1)
+
+rotate :: Int -> [a] -> [a]
+rotate n xs = end ++ start
+  where (start, end) = splitAt (if n>=0 then n else length xs + n) xs
+
+removeAt :: Int -> [a] -> (a, [a])
+removeAt n xs | n >= 0 && n < length xs = (
+  head rest,
+  start ++ tail rest)
+  where (start, rest) = splitAt n xs
+
+insertAt :: a -> [a] -> Int -> [a]
+insertAt x xs n = start ++ x:rest
+  where (start, rest) = splitAt (n - 1) xs
+
+range :: Int -> Int -> [Int]
+range start last
+  | start > last = []
+  | otherwise = start:(range (start + 1) last)
+
+combinations :: Int -> [a] -> [[a]]
+combinations 0 _ = [[]]
+--combinations k xs = concatMap (\comb -> map (\x -> x : comb) xs) (combinations (k - 1) xs)
+combinations _ [] = []
+--combinations k xs = concatMap (\i -> let (x, rest) = removeAt i xs in (map (\comb -> x:comb) (combinations (k - 1) rest))) (enumFromTo 0 (length xs - 1))
