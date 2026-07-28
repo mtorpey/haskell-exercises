@@ -102,6 +102,11 @@ range start last
 
 combinations :: Int -> [a] -> [[a]]
 combinations 0 _ = [[]]
---combinations k xs = concatMap (\comb -> map (\x -> x : comb) xs) (combinations (k - 1) xs)
 combinations _ [] = []
---combinations k xs = concatMap (\i -> let (x, rest) = removeAt i xs in (map (\comb -> x:comb) (combinations (k - 1) rest))) (enumFromTo 0 (length xs - 1))
+combinations k xs = concatMap
+  (\rest -> map (\comb -> (head rest):comb) (combinations (k - 1) (tail rest)))
+  (take (length xs) (iterate tail xs))
+
+group :: [Int] -> [a] -> [[a]]
+group [] _ = []
+group sizes xs = concatMap (\size -> combinations size xs) sizes
