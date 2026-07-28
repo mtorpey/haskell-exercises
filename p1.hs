@@ -98,7 +98,7 @@ insertAt x xs n = start ++ x:rest
 range :: Int -> Int -> [Int]
 range start last
   | start > last = []
-  | otherwise = start:(range (start + 1) last)
+  | otherwise = start:range (start + 1) last
 
 combinations :: Int -> [a] -> [[a]]
 combinations 0 _ = [[]]
